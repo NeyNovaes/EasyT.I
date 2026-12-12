@@ -1,0 +1,35 @@
+# ==========================================================================
+#  EasyT.I - AliviaPC - indicadores de comprometimento (IOCs)
+#  Item que bate com uma linha ganha o peso "Ioc" do config.xml (Alto).
+# --------------------------------------------------------------------------
+#  Os indicadores do kit ficam em EasyT.I\Compartilhado\iocs-easyti.txt
+#  (o compilar.cmd copia esse arquivo para bin\ ao lado deste).
+#  Aqui ficam so os indicadores especificos do AliviaPC, se houver.
+#
+#  FORMATO: uma regra por linha. "#" no início = comentário; " #" no meio
+#  da linha = descrição que aparece no relatório como motivo.
+#
+#  Curingas:  ?  = um caractere
+#             *  = qualquer texto dentro de UMA pasta
+#             ** = qualquer texto, atravessando pastas
+#             "*\" no início = em qualquer pasta
+#             "\*" no fim    = tudo dentro da pasta, inclusive subpastas
+#  Variáveis: %WINDIR% %SYSTEMDRIVE% %PROGRAMDATA% %APPDATA% %LOCALAPPDATA%
+#             %TEMP% %PROGRAMFILES% (funcionam também no XP)
+#
+#  Tipos de regra:
+#    C:\pasta\arquivo.exe      com "\": caminho completo do arquivo
+#    arquivo.exe               sem "\": só o nome do arquivo
+#    comando:**texto**         linha de comando (processo, serviço, tarefa, Run)
+#    tarefa:*Nome*             nome da tarefa agendada
+#    servico:nome              nome interno do serviço
+#    valor:Nome*               nome do valor nas chaves Run/RunOnce
+#    ip:1.2.3.4                endereço remoto de conexão TCP (aceita curinga)
+#    sha256:<64 hex>           hash SHA-256 do arquivo (até 100 MB)
+#    incluir:arquivo.txt       lê outro arquivo (caminho relativo a este)
+#  Exceções:  regra | exceto: padrão1; padrão2
+# ==========================================================================
+
+incluir:iocs-easyti.txt
+
+# ---- Indicadores só do AliviaPC (inclua abaixo) ----

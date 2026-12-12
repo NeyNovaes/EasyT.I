@@ -1,0 +1,18 @@
+# ==========================================================================
+#  EasyT.I - AliviaPC - itens PRESERVADOS do cliente: <CLIENTE>
+#  Criado em <DATA>. Somado ao preservar.txt quando o cliente é escolhido
+#  na janela (caixa "Cliente") ou com  AliviaPC.exe /cliente:"<CLIENTE>"
+#  Formato: igual ao preservar.txt (uma regra por linha, "#" = comentário).
+# ==========================================================================
+
+# ---- Software de alinhamento / laser / 3D deste cliente ----
+# C:\NomeDoSoftware\*                         # pasta do software
+# servico:NomeDoServicoDoEquipamento          # serviço que fala com o equipamento
+# tarefa:\Fabricante*                         # atualizador do fabricante
+# valor:Fabricante*                           # item Run do fabricante
+
+# ---- Outros programas que o cliente usa e não podem parar ----
+# %PROGRAMFILES%\SistemaDaOficina\*
+
+# ---- Exclusões do Defender que o cliente precisa ----
+# exclusao:C:\NomeDoSoftware*

@@ -1,0 +1,8 @@
+# Scripts do Windows precisam de CRLF (cmd.exe falha com LF em alguns casos)
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Binarios
+*.ico binary
+*.png binary
+*.pdf binary

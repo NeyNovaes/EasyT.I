@@ -1,0 +1,8 @@
+# Saidas de compilacao e de execucao
+**/bin/
+**/logs/
+**/relatorios/
+*.log
+# Arquivos temporarios do Windows
+Thumbs.db
+desktop.ini

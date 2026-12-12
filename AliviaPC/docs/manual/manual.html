@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>EasyT.I - AliviaPC - Manual ilustrado</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2933; margin: 0; background: #eef1f4; }
+  .pagina { max-width: 900px; margin: 0 auto; background: #fff; padding: 28px 40px 40px 40px; }
+  h1, h2, h3 { color: #0b4f6c; line-height: 1.2; }
+  h1 { font-size: 26pt; margin: 0; }
+  h2 { font-size: 16pt; border-bottom: 3px solid #10b981; padding-bottom: 4px; margin: 34px 0 12px 0; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 20px 0 6px 0; page-break-after: avoid; }
+  p { margin: 6px 0 10px 0; }
+  code, kbd { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f1f5f9; border: 1px solid #dbe3ea; border-radius: 3px; padding: 0 4px; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #0f2a36; color: #e6f4f1; padding: 10px 12px; border-radius: 6px; overflow-x: auto; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 14px 0; page-break-inside: avoid; }
+  th { background: #0b4f6c; color: #fff; text-align: left; font-weight: 600; padding: 5px 8px; }
+  td { border: 1px solid #d5dde5; padding: 5px 8px; vertical-align: top; }
+  figure { margin: 12px 0 18px 0; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #c7d2dc; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+  figcaption { font-size: 9pt; color: #5b6b7a; margin-top: 4px; }
+  ol.legenda { counter-reset: n; list-style: none; padding: 0; margin: 6px 0 12px 0; }
+  ol.legenda li { counter-increment: n; position: relative; padding: 3px 0 3px 34px; }
+  ol.legenda li:before { content: counter(n); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: #dc2626; color: #fff; font-weight: 700; font-size: 9.5pt; text-align: center; line-height: 22px; }
+  .capa { text-align: center; padding: 60px 0 40px 0; page-break-after: always; }
+  .capa img { width: 128px; height: 128px; }
+  .capa .sub { font-size: 14pt; color: #475569; margin: 8px 0 30px 0; }
+  .capa .versao { color: #64748b; }
+  .caixa { border-left: 5px solid; border-radius: 4px; padding: 8px 12px; margin: 10px 0 14px 0; page-break-inside: avoid; }
+  .info { background: #eef6fc; border-color: #2b7bb9; }
+  .atencao { background: #fff7e0; border-color: #d99a00; }
+  .perigo { background: #fdecec; border-color: #dc2626; }
+  .ok { background: #e8f8f0; border-color: #10b981; }
+  .caixa b:first-child { display: block; margin-bottom: 2px; }
+  .dupla { display: table; width: 100%; table-layout: fixed; border-spacing: 12px 0; margin: 0 -12px; }
+  .dupla > div { display: table-cell; vertical-align: top; }
+  .nivel { display: inline-block; padding: 1px 8px; border-radius: 3px; font-weight: 600; font-size: 9.5pt; border: 1px solid rgba(0,0,0,.12); }
+  .n-alto { background: #fde2e2; } .n-medio { background: #fff3cd; } .n-pres { background: #e2f0e2; } .n-win { background: #f0f0f0; } .n-baixo { background: #fff; }
+  .dialogo { width: 430px; margin: 10px auto 16px auto; border: 1px solid #9aa5b1; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18); font-size: 9.5pt; page-break-inside: avoid; background: #fff; }
+  .dialogo .titulo { background: #f3f3f3; border-bottom: 1px solid #ddd; padding: 6px 10px; border-radius: 6px 6px 0 0; }
+  .dialogo .corpo { padding: 12px 14px; white-space: pre-line; }
+  .dialogo .botoes { text-align: right; padding: 8px 12px; background: #f3f3f3; border-top: 1px solid #ddd; border-radius: 0 0 6px 6px; }
+  .dialogo .botoes span { display: inline-block; border: 1px solid #adadad; background: #e1e1e1; padding: 2px 18px; margin-left: 6px; }
+  .dialogo .botoes span.padrao { border: 2px solid #0078d7; }
+  .sumario { columns: 2; column-gap: 30px; padding-left: 18px; }
+  .sumario li { margin: 2px 0; }
+  .quebra { page-break-before: always; }
+  .exemplo { font-size: 9pt; color: #64748b; font-style: italic; }
+  svg text { font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<!-- =============================================================== CAPA -->
+<div class="capa">
+  <img src="../../assets/AliviaPC.png" alt="Ícone do AliviaPC">
+  <h1>EasyT.I - AliviaPC</h1>
+  <p class="sub">Manual ilustrado de uso no atendimento</p>
+  <p>Diagnóstico e alívio <b>reversível</b> de máquinas Windows lentas e infectadas,<br>antes da limpeza com o AntiSynaptics.</p>
+  <p class="versao">Versão 1.1 &middot; Windows XP ao Windows 11 &middot; kit EasyT.I</p>
+</div>
+
+<h2>Sumário</h2>
+<ol class="sumario">
+  <li><a href="#oque">O que o AliviaPC faz (e o que não faz)</a></li>
+  <li><a href="#levar">Levando o AliviaPC para o cliente</a></li>
+  <li><a href="#janela">Conhecendo a janela</a></li>
+  <li><a href="#cliente">Passo 1: escolher o cliente</a></li>
+  <li><a href="#diagnosticar">Passo 2: diagnosticar</a></li>
+  <li><a href="#suspeitos">Passo 3: revisar os suspeitos</a></li>
+  <li><a href="#inicializacao">Passo 4: revisar a inicialização</a></li>
+  <li><a href="#rede">Passo 5: conferir a rede</a></li>
+  <li><a href="#aplicar">Passo 6: aplicar o alívio</a></li>
+  <li><a href="#relatorio">Passo 7: gerar o relatório</a></li>
+  <li><a href="#desfazer">Desfazendo</a></li>
+  <li><a href="#listas">As listas: preservar, indicadores e cliente</a></li>
+  <li><a href="#linha">Linha de comando</a></li>
+  <li><a href="#problemas">Problemas comuns</a></li>
+</ol>
+
+<div class="caixa info"><b>Sobre as imagens</b>As telas deste manual usam <b>dados de exemplo</b>: uma oficina fictícia ("Auto Center Silva", computador OFICINA-ALINHA01, Windows 7) infectada pelo Synaptics e pelo Mofksys, com o alinhador fictício "AlinhaPro 3D". A janela, a pontuação e os relatórios são os reais do AliviaPC. Endereços de internet são de exemplo (faixas reservadas para documentação).</div>
+
+<!-- =============================================================== 1 -->
+<h2 id="oque">1. O que o AliviaPC faz (e o que não faz)</h2>
+
+<p>O AliviaPC entra <b>antes</b> da limpeza de vírus. Ele mostra o estado da máquina, aponta o que é suspeito e tira peso da máquina sem destruir nada.</p>
+
+<svg viewBox="0 0 820 120" width="100%" role="img" aria-label="Fluxo do atendimento">
+  <defs><marker id="seta" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <g font-size="13">
+    <rect x="5" y="25" width="140" height="62" rx="8" fill="#e0f2fe" stroke="#0b4f6c"/><text x="75" y="52" text-anchor="middle" font-weight="700">1. Diagnosticar</text><text x="75" y="72" text-anchor="middle" font-size="11">só lê a máquina</text>
+    <rect x="170" y="25" width="140" height="62" rx="8" fill="#fef9c3" stroke="#a16207"/><text x="240" y="52" text-anchor="middle" font-weight="700">2. Revisar</text><text x="240" y="72" text-anchor="middle" font-size="11">suspeitos e cliente</text>
+    <rect x="335" y="25" width="140" height="62" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="405" y="52" text-anchor="middle" font-weight="700">3. Aplicar</text><text x="405" y="72" text-anchor="middle" font-size="11">reversível</text>
+    <rect x="500" y="25" width="140" height="62" rx="8" fill="#ede9fe" stroke="#6d28d9"/><text x="570" y="52" text-anchor="middle" font-weight="700">4. Relatório</text><text x="570" y="72" text-anchor="middle" font-size="11">TXT e HTML</text>
+    <rect x="665" y="25" width="150" height="62" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-dasharray="5,3"/><text x="740" y="52" text-anchor="middle" font-weight="700">5. AntiSynaptics</text><text x="740" y="72" text-anchor="middle" font-size="11">remove os vírus</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" marker-end="url(#seta)"><line x1="147" y1="56" x2="166" y2="56"/><line x1="312" y1="56" x2="331" y2="56"/><line x1="477" y1="56" x2="496" y2="56"/><line x1="642" y1="56" x2="661" y2="56"/></g>
+  <text x="410" y="112" text-anchor="middle" font-size="11" fill="#64748b">Passos 1 a 4: AliviaPC &middot; Passo 5: outra ferramenta do kit</text>
+</svg>
+
+<div class="dupla">
+<div>
+<div class="caixa ok"><b>O AliviaPC faz</b>
+&bull; Diagnóstico: Windows, RAM, CPU, discos e SMART, antivírus, rede, sequestros do sistema.<br>
+&bull; Pontua processos e itens de inicialização.<br>
+&bull; <b>Suspende</b> processos (não encerra).<br>
+&bull; Tira itens da inicialização <b>com backup</b>.<br>
+&bull; Relatório do atendimento.</div>
+</div>
+<div>
+<div class="caixa perigo"><b>O AliviaPC não faz</b>
+&bull; <b>Não remove vírus</b> e não limpa arquivos infectados.<br>
+&bull; <b>Nunca apaga arquivos.</b><br>
+&bull; Não corrige Winlogon, associação de .exe nem exclusões do Defender (só mostra).<br>
+&bull; Não age sem você confirmar.</div>
+</div>
+</div>
+
+<!-- =============================================================== 2 -->
+<h2 id="levar">2. Levando o AliviaPC para o cliente</h2>
+
+<p>Copie a pasta <code>bin\</code> <b>inteira</b> para a máquina do cliente pelo AnyDesk, por exemplo para <code>C:\EasyTI\AliviaPC</code>. O executável sozinho funciona, mas sem as listas ele não reconhece vírus nem preserva nada.</p>
+
+<table>
+  <tr><th style="width:36%">Arquivo</th><th>Para que serve</th></tr>
+  <tr><td><code>AliviaPC.exe</code></td><td>O programa. Pede administrador ao abrir.</td></tr>
+  <tr><td><code>AliviaPC.exe.config</code></td><td>Faz o mesmo .exe rodar do XP ao Windows 11. Não apague.</td></tr>
+  <tr><td><code>iocs.txt</code> + <code>iocs-easyti.txt</code></td><td>Indicadores de vírus (Synaptics, Neshta, Mofksys, Nitol, InfraSync...).</td></tr>
+  <tr><td><code>preservar.txt</code> + <code>preservar-easyti.txt</code></td><td>O que nunca é tocado: AnyDesk, chaves HASP, conversores USB-serial, alinhadores.</td></tr>
+  <tr><td><code>clientes\</code></td><td>Uma lista de preservação por cliente.</td></tr>
+  <tr><td><code>config.xml</code></td><td>Pesos da pontuação e limites dos alertas.</td></tr>
+  <tr><td><code>AliviaPC.exe.sha256.txt</code></td><td>Hash do .exe, para conferir se a cópia é a original.</td></tr>
+</table>
+
+<div class="caixa atencao"><b>Windows 7 sem atualizações e XP</b>O AliviaPC precisa do .NET Framework 3.5, que já vem no Windows 7. No XP, instale o .NET 3.5 antes. No Windows 10/11 ele usa o .NET 4, que já vem instalado.</div>
+
+<!-- =============================================================== 3 -->
+<h2 id="janela" class="quebra">3. Conhecendo a janela</h2>
+
+<p>Abra o <code>AliviaPC.exe</code> e aceite o pedido de administrador. A janela abre no <b>modo diagnóstico</b>: nada é alterado até você clicar em "Aplicar selecionados".</p>
+
+<figure>
+  <img src="img/01-janela-inicial.png" alt="Janela do AliviaPC ao abrir">
+  <figcaption>Figura 1 - A janela ao abrir.</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Diagnosticar</b>: lê a máquina (de 20 a 60 segundos). Não altera nada.</li>
+  <li><b>Aplicar selecionados</b>: executa as ações nos itens marcados, depois de pedir confirmação.</li>
+  <li><b>Desfazer tudo</b>: volta todas as ações ativas. O número entre parênteses mostra quantas são.</li>
+  <li><b>Gerar relatório</b>: cria o relatório TXT e HTML do atendimento.</li>
+  <li><b>Amostragem</b>: por quantos segundos o AliviaPC mede CPU, memória e disco de cada processo. 15 s é um bom padrão; use mais numa máquina que "trava de vez em quando".</li>
+  <li><b>Cliente</b>: soma a lista de preservação do cliente (veja o passo 1).</li>
+  <li><b>Abas</b>: Diagnóstico, Suspeitos, Inicialização, Rede, Ações e Relatório.</li>
+  <li><b>Log</b>: tudo o que o AliviaPC faz, com hora. O log completo fica em <code>logs\</code>.</li>
+</ol>
+
+<!-- =============================================================== 4 -->
+<h2 id="cliente">4. Passo 1: escolher o cliente</h2>
+
+<p>Cada oficina tem o seu software de alinhamento, laser ou 3D. Esses programas costumam não ter assinatura digital, e por isso pontuariam como suspeitos. A <b>lista do cliente</b> resolve isso.</p>
+
+<figure>
+  <img src="img/09-barra-cliente.png" alt="Barra superior com o cliente escolhido" style="width:auto;max-width:100%">
+  <figcaption>Figura 2 - Cliente escolhido na barra de cima.</figcaption>
+</figure>
+
+<h3>Cliente que já tem lista</h3>
+<p>Escolha o nome na caixa <b>Cliente</b> e siga para o diagnóstico.</p>
+
+<h3>Cliente novo</h3>
+<ol>
+  <li>Digite o nome na caixa <b>Cliente</b>, por exemplo <code>Auto Center Silva</code>.</li>
+  <li>Clique em <b>Lista do cliente...</b>. O arquivo <code>clientes\Auto Center Silva.txt</code> é criado e abre no Bloco de Notas.</li>
+  <li>Inclua a pasta do software do cliente e salve:</li>
+</ol>
+<pre># Auto Center Silva
+C:\AlinhaPro\*                     # AlinhaPro 3D (alinhador do cliente)
+servico:AlinhaProCom               # serviço que conversa com o equipamento</pre>
+
+<div class="caixa info"><b>Não sabe ainda o que é do cliente?</b>Faça o primeiro diagnóstico sem cliente. Na aba Suspeitos, os programas do cliente vão aparecer como Médio ou Alto com o motivo "sem assinatura digital". Use o botão <b>Copiar linha</b> para pegar o caminho, inclua na lista do cliente e diagnostique de novo.</div>
+
+<!-- =============================================================== 5 -->
+<h2 id="diagnosticar" class="quebra">5. Passo 2: diagnosticar</h2>
+
+<p>Clique em <b>Diagnosticar</b>. A barra de progresso avança enquanto o AliviaPC mede os processos e lê a inicialização, os serviços, as tarefas e a rede. A janela continua respondendo durante o diagnóstico.</p>
+
+<figure>
+  <img src="img/02-diagnostico.png" alt="Aba Diagnóstico com resumo e alertas">
+  <figcaption>Figura 3 - Aba Diagnóstico depois de diagnosticar (dados de exemplo).</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Resumo da máquina</b>: Windows, CPU, RAM, discos e SMART, temporários, antivírus e o uso de CPU e RAM medido durante a amostragem.</li>
+  <li><b>Alertas</b>, do mais grave para o mais leve. Em vermelho, <b>CRÍTICO</b>; em amarelo, <b>Aviso</b>.</li>
+  <li>Atalhos para abrir o <code>preservar.txt</code>, o <code>iocs.txt</code>, o <code>config.xml</code> e a pasta de logs.</li>
+</ol>
+
+<h3>O que cada alerta pede de você</h3>
+<table>
+  <tr><th style="width:42%">Alerta</th><th>O que fazer</th></tr>
+  <tr><td>SMART prevê FALHA no disco</td><td><b>Pare tudo e faça backup.</b> Não rode varreduras pesadas num disco morrendo.</td></tr>
+  <tr><td>Indicador de vírus no disco / conexão com servidor de vírus</td><td>Alivie a máquina e, em seguida, rode o <b>AntiSynaptics</b>.</td></tr>
+  <tr><td>Associação de .exe alterada, IFEO, AppInit, Winlogon alterado</td><td>Sequestro do sistema (típico do Neshta). O AliviaPC não corrige: use o AntiSynaptics.</td></tr>
+  <tr><td>Mais de um antivírus ativo</td><td>Deixe só um. Dois antivírus juntos deixam a máquina muito lenta.</td></tr>
+  <tr><td>Pouca RAM / RAM quase toda em uso</td><td>Alivie os processos pesados; considere ampliar a memória.</td></tr>
+  <tr><td>Unidade quase cheia / temporários grandes</td><td>Libere espaço (o AliviaPC não apaga arquivos).</td></tr>
+  <tr><td>Proxy, DNS público desconhecido, hosts alterado</td><td>Possível desvio de navegação (fraude bancária). Confira com o cliente.</td></tr>
+  <tr><td>Exclusões do Defender não reconhecidas</td><td>Vírus costumam criar exclusões. Confira a lista no relatório; as legítimas podem virar <code>exclusao:</code> na lista do cliente.</td></tr>
+</table>
+
+<!-- =============================================================== 6 -->
+<h2 id="suspeitos" class="quebra">6. Passo 3: revisar os suspeitos</h2>
+
+<p>A aba <b>Suspeitos</b> lista os processos em execução, do mais suspeito para o menos. Clique no título de uma coluna para ordenar, por exemplo por <b>CPU %</b>, para achar o que está pesando.</p>
+
+<figure>
+  <img src="img/03-suspeitos.png" alt="Aba Suspeitos">
+  <figcaption>Figura 4 - Aba Suspeitos (dados de exemplo).</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Caixa de seleção</b>: o que vai receber ação. Itens <span class="nivel n-alto">Alto</span> já vêm marcados. Em itens bloqueados, a caixa fica travada; passe o mouse para ver o motivo.</li>
+  <li><b>Pontos e nível</b>: a soma dos critérios de suspeita (veja a tabela abaixo).</li>
+  <li><b>Assinatura digital</b>: "Válida", "Sem assinatura", "Não verificável" ou "INVÁLIDA".</li>
+  <li><b>Item preservado</b>: o AlinhaPro 3D teria 30 pontos por não ter assinatura, mas está na lista do cliente. A pontuação é ignorada e ele nunca recebe ação.</li>
+  <li><b>Encerrar processo selecionado...</b>: só para casos extremos, com duas confirmações. Prefira suspender.</li>
+</ol>
+
+<h3>Cores e níveis</h3>
+<table>
+  <tr><th style="width:24%">Nível</th><th>Significado</th><th style="width:26%">Pode receber ação?</th></tr>
+  <tr><td><span class="nivel n-alto">Alto</span> (60+ pontos)</td><td>Muito suspeito. Normalmente vírus, minerador ou nome do Windows fora do lugar.</td><td>Sim, vem pré-marcado</td></tr>
+  <tr><td><span class="nivel n-medio">Médio</span> (30-59)</td><td>Merece olhar: sem assinatura, pasta estranha, atualizador desconhecido.</td><td>Sim, se você marcar</td></tr>
+  <tr><td><span class="nivel n-baixo">Baixo</span> (0-29)</td><td>Nada relevante.</td><td>Sim, se você marcar</td></tr>
+  <tr><td><span class="nivel n-pres">PRESERVADO</span></td><td>Está no preservar.txt, na lista do kit ou na do cliente.</td><td><b>Nunca</b></td></tr>
+  <tr><td><span class="nivel n-win">Windows</span></td><td>Componente do Windows com assinatura válida, processo crítico ou item só de diagnóstico.</td><td><b>Nunca</b></td></tr>
+</table>
+
+<h3>Por que um item ganhou pontos</h3>
+<p>A coluna <b>Motivos</b> (no fim da grade, à direita) explica cada ponto:</p>
+<figure>
+  <img src="img/03b-motivos.png" alt="Coluna Motivos">
+  <figcaption>Figura 5 - Coluna Motivos (as outras colunas foram escondidas só para esta imagem).</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Motivos</b>: cada critério e quantos pontos ele somou.</li>
+  <li>Exemplo: o <code>Synaptics.exe</code> bate com o indicador do Synaptics (+60), não tem assinatura (+30), roda de pasta suspeita (+25), está oculto (+15) e tem conexão com a internet (+25).</li>
+</ol>
+
+<table>
+  <tr><th style="width:55%">Critério</th><th style="width:15%">Pontos</th><th>Observação</th></tr>
+  <tr><td>Bate com um indicador de vírus (caminho, nome, comando, IP ou hash)</td><td>+60</td><td>Sozinho já leva a Alto</td></tr>
+  <tr><td>Nome de processo do Windows fora do lugar (<code>svchost.exe</code> fora do System32) ou imitando um (<code>svch0st.exe</code>)</td><td>+50</td><td></td></tr>
+  <tr><td>Assinatura inválida</td><td>+40</td><td></td></tr>
+  <tr><td>Sem assinatura digital</td><td>+30</td><td>Comum em software de equipamento</td></tr>
+  <tr><td>Roda de pasta suspeita (AppData, Temp, ProgramData, Windows\Resources, raiz do disco)</td><td>+25</td><td>Ignorado se a assinatura for válida</td></tr>
+  <tr><td>Conexão com a internet sem assinatura válida</td><td>+25</td><td></td></tr>
+  <tr><td>CPU alta o tempo todo (possível minerador)</td><td>+20</td><td></td></tr>
+  <tr><td>Arquivo oculto ou de sistema fora do Windows</td><td>+15</td><td></td></tr>
+  <tr><td>Script na inicialização, ou rundll32/mshta/wscript rodando algo suspeito</td><td>+15</td><td></td></tr>
+  <tr><td>Sem empresa e sem descrição</td><td>+10</td><td></td></tr>
+  <tr><td>Assinatura não verificável (Windows 7 sem atualização, XP)</td><td>+10</td><td>Não é o mesmo que inválida</td></tr>
+</table>
+<p class="exemplo">Os pesos podem ser ajustados no <code>config.xml</code>.</p>
+
+<!-- =============================================================== 7 -->
+<h2 id="inicializacao" class="quebra">7. Passo 4: revisar a inicialização</h2>
+
+<p>A aba <b>Inicialização</b> mostra o que inicia com o Windows: valores Run e RunOnce (de todos os usuários logados), atalhos da pasta Inicializar, serviços automáticos e tarefas agendadas. Itens do próprio Windows ficam escondidos.</p>
+
+<figure>
+  <img src="img/04-inicializacao.png" alt="Aba Inicialização">
+  <figcaption>Figura 6 - Aba Inicialização (dados de exemplo).</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Tipo</b>: Registro, Pasta Inicializar, Serviço, Tarefa agendada ou Winlogon.</li>
+  <li><b>Comando</b>: o que é executado. Repare no serviço <code>WinResSvc</code> rodando <code>C:\Windows\Resources\svchost.exe</code>, o Mofksys disfarçado de serviço.</li>
+  <li><b>Mostrar itens do Windows</b>: exibe também os componentes do Windows, que nunca recebem ação.</li>
+</ol>
+
+<table>
+  <tr><th style="width:24%">Tipo</th><th>O que o AliviaPC faz ao aplicar</th><th style="width:28%">Desfazer</th></tr>
+  <tr><td>Registro (Run/RunOnce)</td><td>Copia o valor para um backup no registro e só então remove da chave original.</td><td>Recria o valor igual ao original</td></tr>
+  <tr><td>Pasta Inicializar</td><td>Move o atalho para a subpasta <code>AliviaPC_Backup</code>.</td><td>Move de volta</td></tr>
+  <tr><td>Serviço</td><td>Muda para <b>Manual</b> (nunca Desativado) e para o serviço.</td><td>Volta para Automático e inicia</td></tr>
+  <tr><td>Tarefa agendada</td><td>Desabilita a tarefa (no XP, só diagnóstico).</td><td>Habilita de novo</td></tr>
+  <tr><td>Winlogon</td><td>Nada: só diagnóstico.</td><td>-</td></tr>
+</table>
+
+<!-- =============================================================== 8 -->
+<h2 id="rede">8. Passo 5: conferir a rede</h2>
+
+<figure>
+  <img src="img/05-rede.png" alt="Aba Rede">
+  <figcaption>Figura 7 - Aba Rede (dados de exemplo; endereços de documentação).</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Conexões com a internet</b> estabelecidas, com o processo dono. Uma conexão com servidor conhecido de vírus aparece em vermelho. Desconfie de processos sem assinatura conversando com a internet, como o <code>svchost.exe</code> falso na porta 3333, típica de minerador.</li>
+  <li><b>Proxy, servidores DNS e arquivo hosts.</b> Proxy ou DNS desconhecido, ou entradas estranhas no hosts, podem desviar o acesso ao banco.</li>
+</ol>
+
+<!-- =============================================================== 9 -->
+<h2 id="aplicar" class="quebra">9. Passo 6: aplicar o alívio</h2>
+
+<ol>
+  <li>Confira as caixas marcadas nas abas <b>Suspeitos</b> e <b>Inicialização</b>. Desmarque o que for do cliente e inclua na lista dele.</li>
+  <li>Clique em <b>Aplicar selecionados</b>.</li>
+  <li>Leia a confirmação e clique em <b>Sim</b>.</li>
+</ol>
+
+<div class="dialogo">
+  <div class="titulo">EasyT.I - AliviaPC</div>
+  <div class="corpo">Serão aplicadas 5 ação(ões):
+  - 3 processo(s) SUSPENSO(S) (não encerrados)
+  - 2 item(ns) de inicialização desativado(s) (com backup)
+
+  svchost.exe (PID 2604)
+  explorer.exe (PID 2640)
+  ...
+
+Tudo é registrado no desfazer.xml e pode ser desfeito. Continuar?</div>
+  <div class="botoes"><span>Sim</span><span class="padrao">Não</span></div>
+</div>
+<p class="exemplo" style="text-align:center">Confirmação antes de aplicar. O botão padrão é "Não".</p>
+
+<div class="caixa info"><b>Suspender não é encerrar</b>Um processo suspenso continua na memória, com tudo aberto, mas parado: não usa CPU nem disco. Retomar é instantâneo. Se a máquina reiniciar, o processo volta a rodar; para o efeito durar, desative também o item de inicialização dele.</div>
+
+<p>Depois de aplicar, o AliviaPC mede CPU e RAM de novo e mostra o "depois" na barra de status. A aba <b>Ações</b> lista tudo o que foi feito:</p>
+
+<figure>
+  <img src="img/06-acoes.png" alt="Aba Ações">
+  <figcaption>Figura 8 - Aba Ações depois de aplicar (dados de exemplo).</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Estado</b> de cada ação: Aplicada, Desfeita, Falhou ou Falha ao desfazer.</li>
+  <li><b>Desfazer selecionados</b>: desfaz só as ações marcadas.</li>
+  <li><b>Desfazer tudo (5)</b>: desfaz todas as ações ativas.</li>
+</ol>
+
+<figure>
+  <img src="img/07-suspeitos-depois.png" alt="Coluna Ação na aba Suspeitos">
+  <figcaption>Figura 9 - Na aba Suspeitos, a coluna Ação mostra o que já foi suspenso ou desativado.</figcaption>
+</figure>
+<ol class="legenda">
+  <li><b>Ação</b>: "Suspenso" ou "Desativado". Esses itens não podem receber a mesma ação de novo.</li>
+</ol>
+
+<!-- =============================================================== 10 -->
+<h2 id="relatorio" class="quebra">10. Passo 7: gerar o relatório</h2>
+
+<p>Clique em <b>Gerar relatório</b>. São criados dois arquivos em <code>relatorios\</code>, com o nome do cliente e do computador: um <b>TXT</b> e um <b>HTML</b>, que abre até no Internet Explorer 8. Guarde o HTML junto com o registro do atendimento.</p>
+
+<figure>
+  <img src="img/08-relatorio.png" alt="Aba Relatório">
+  <figcaption>Figura 10 - Aba Relatório (dados de exemplo).</figcaption>
+</figure>
+<ol class="legenda">
+  <li>Prévia do relatório em texto.</li>
+  <li><b>Abrir relatório HTML</b>: abre a versão formatada no navegador.</li>
+</ol>
+
+<figure>
+  <img src="img/10-relatorio-html.png" alt="Relatório HTML">
+  <figcaption>Figura 11 - Início do relatório HTML (dados de exemplo).</figcaption>
+</figure>
+
+<p>O relatório traz: resumo da máquina, alertas, suspeitos por pontuação com os motivos, processos que mais consomem (CPU, memória, disco), rede, sequestros e indicadores no disco, exclusões do Defender, ações executadas e o <b>antes e depois</b> de CPU e RAM.</p>
+
+<!-- =============================================================== 11 -->
+<h2 id="desfazer">11. Desfazendo</h2>
+
+<p>Se algo do cliente parar de funcionar depois do alívio, desfaça. Tudo volta exatamente como estava.</p>
+<table>
+  <tr><th style="width:36%">Situação</th><th>Como desfazer</th></tr>
+  <tr><td>Desfazer tudo</td><td>Botão <b>Desfazer tudo</b>, ou <code>AliviaPC.exe /desfazer</code></td></tr>
+  <tr><td>Desfazer um item</td><td>Aba <b>Ações</b>: marque o item e clique em <b>Desfazer selecionados</b>. Ou <code>AliviaPC.exe /desfazer:20261211-080512-004</code> (o Id da coluna Id)</td></tr>
+  <tr><td>Fechou a janela com processos suspensos</td><td>O AliviaPC pergunta se quer retomar antes de sair. Se escolheu deixar suspensos, retome depois com <code>/desfazer</code>, ou reinicie a máquina.</td></tr>
+  <tr><td>Outro dia, outra pasta</td><td>O histórico fica em <code>C:\ProgramData\EasyTI\AliviaPC\desfazer.xml</code>, na máquina do cliente. Qualquer cópia do AliviaPC consegue desfazer.</td></tr>
+</table>
+
+<div class="caixa atencao"><b>Processo encerrado</b>"Desfazer tudo" não reabre processos <b>encerrados</b> (só os suspensos voltam). Para reabrir, desfaça aquele item na aba Ações: o programa é reaberto como administrador.</div>
+
+<!-- =============================================================== 12 -->
+<h2 id="listas" class="quebra">12. As listas: preservar, indicadores e cliente</h2>
+
+<p>As listas têm três camadas que se <b>somam</b>:</p>
+
+<svg viewBox="0 0 820 190" width="100%" role="img" aria-label="Camadas das listas">
+  <g font-size="12.5">
+    <rect x="10" y="10" width="800" height="50" rx="8" fill="#e0f2fe" stroke="#0b4f6c"/>
+    <text x="24" y="32" font-weight="700">Kit EasyT.I</text><text x="24" y="50" font-size="11.5">Compartilhado\iocs-easyti.txt e preservar-easyti.txt: vírus conhecidos, AnyDesk, HASP, USB-serial</text>
+    <rect x="10" y="70" width="800" height="50" rx="8" fill="#fef9c3" stroke="#a16207"/>
+    <text x="24" y="92" font-weight="700">AliviaPC</text><text x="24" y="110" font-size="11.5">iocs.txt e preservar.txt: softwares comuns a todos os seus clientes (incluem os do kit)</text>
+    <rect x="10" y="130" width="800" height="50" rx="8" fill="#dcfce7" stroke="#15803d"/>
+    <text x="24" y="152" font-weight="700">Cliente</text><text x="24" y="170" font-size="11.5">clientes\&lt;nome&gt;.txt: o alinhador, o laser e o sistema daquela oficina</text>
+  </g>
+</svg>
+
+<h3>Formato das linhas</h3>
+<p>Uma regra por linha; <code>#</code> é comentário. O texto depois de <code> #</code> aparece no relatório como descrição.</p>
+<table>
+  <tr><th style="width:44%">Exemplo</th><th>Significado</th></tr>
+  <tr><td><code>C:\AlinhaPro\*</code></td><td>Tudo dentro da pasta (inclusive subpastas)</td></tr>
+  <tr><td><code>%PROGRAMFILES(X86)%\Fabricante\*</code></td><td>Variáveis do Windows (funcionam também no XP)</td></tr>
+  <tr><td><code>programa.exe</code></td><td>Só o nome do arquivo, em qualquer pasta (prefira o caminho)</td></tr>
+  <tr><td><code>servico:hasplms</code></td><td>Nome interno do serviço</td></tr>
+  <tr><td><code>tarefa:\Fabricante*</code></td><td>Tarefa agendada</td></tr>
+  <tr><td><code>valor:Fabricante*</code></td><td>Item Run/RunOnce pelo nome</td></tr>
+  <tr><td><code>assinante:Fabricante Ltda*</code></td><td>Assinante do certificado (só com assinatura válida)</td></tr>
+  <tr><td><code>exclusao:C:\AlinhaPro*</code></td><td>Exclusão do Defender legítima (sai do alerta)</td></tr>
+  <tr><td><code>sha256:8F85F571...</code></td><td>Hash de um vírus (nos indicadores)</td></tr>
+  <tr><td><code>incluir:outro.txt</code></td><td>Lê outro arquivo</td></tr>
+</table>
+<p>Curingas: <code>?</code> vale um caractere; <code>*</code> vale qualquer texto dentro de uma pasta; <code>**</code> atravessa pastas.</p>
+
+<div class="caixa atencao"><b>Regra de ouro</b>Na dúvida, <b>preserve</b>: errar para esse lado é seguro. Mas nunca preserve só pelo nome de um arquivo que vírus costumam imitar (<code>svchost.exe</code>, <code>explorer.exe</code>), e nunca marque como conhecida a exclusão de um disco inteiro (<code>C:\</code>).</div>
+
+<!-- =============================================================== 13 -->
+<h2 id="linha">13. Linha de comando</h2>
+
+<p>Para atendimentos rápidos ou scripts, abra um prompt como administrador na pasta do AliviaPC:</p>
+<pre>AliviaPC.exe /diagnostico                              diagnóstico + relatórios (não altera nada)
+AliviaPC.exe /aliviar /cliente:"Auto Center Silva"     aplica SÓ nos itens de pontuação Alta
+AliviaPC.exe /desfazer                                 desfaz todas as ações ativas
+AliviaPC.exe /desfazer:20261211-080512-004             desfaz uma ação
+AliviaPC.exe /diagnostico /saida:C:\Atendimento        logs e relatórios em outra pasta
+AliviaPC.exe /diagnostico /amostra:30 /sem-pausa       amostragem de 30 s, sem esperar tecla
+AliviaPC.exe /?                                        todas as opções</pre>
+<p>Códigos de saída: <code>0</code> ok, <code>1</code> erro, <code>2</code> argumentos inválidos ou cliente sem lista, <code>3</code> sem administrador.</p>
+
+<!-- =============================================================== 14 -->
+<h2 id="problemas">14. Problemas comuns</h2>
+<table>
+  <tr><th style="width:38%">Problema</th><th>Solução</th></tr>
+  <tr><td>"O AliviaPC não está rodando como administrador"</td><td>Feche e abra de novo aceitando o UAC. Sem administrador, as ações ficam desativadas.</td></tr>
+  <tr><td>Não abre no Windows 7 ou XP</td><td>Falta o .NET Framework 3.5, ou a cópia está sem o <code>AliviaPC.exe.config</code>.</td></tr>
+  <tr><td>O software do cliente aparece como suspeito</td><td>Inclua na lista do cliente (passo 1) e diagnostique de novo.</td></tr>
+  <tr><td>A caixa de um item não deixa marcar</td><td>O item está preservado ou é do Windows. Passe o mouse sobre a caixa para ver o motivo.</td></tr>
+  <tr><td>"Não verificável" em programas conhecidos</td><td>Normal no Windows 7 sem atualizações e no XP (assinaturas SHA-2). Pesa pouco.</td></tr>
+  <tr><td>SMART "Não suportado" ou "Não disponível"</td><td>O controlador não informa (RAID, USB, VM, alguns NVMe). Não é defeito.</td></tr>
+  <tr><td>O antivírus bloqueia o AliviaPC.exe</td><td>Confira o hash com <code>certutil -hashfile AliviaPC.exe SHA256</code> contra o <code>AliviaPC.exe.sha256.txt</code>. Se bater, libere o executável.</td></tr>
+  <tr><td>Um processo suspenso voltou a rodar</td><td>A máquina reiniciou (a suspensão não persiste). Desative também o item de inicialização.</td></tr>
+  <tr><td>"desfazer.xml ilegível"</td><td>O AliviaPC se recusa a aplicar ações. Os backups continuam no registro: veja <code>docs\guias.md</code>, "Recuperar quando o desfazer.xml se perdeu".</td></tr>
+</table>
+
+<div class="caixa ok"><b>Depois do AliviaPC</b>Se apareceram indicadores de vírus, o próximo passo é o <b>AntiSynaptics</b>. O AliviaPC deixou a máquina leve e o relatório registrou o estado antes da limpeza.</div>
+
+<p class="exemplo" style="margin-top:30px;text-align:center">EasyT.I - AliviaPC 1.1 &middot; Manual ilustrado &middot; Documentação técnica completa em <code>docs\</code> (tutorial, guias, referência e explicação).</p>
+
+</div>
+</body>
+</html>

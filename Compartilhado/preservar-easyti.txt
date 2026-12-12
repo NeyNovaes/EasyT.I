@@ -1,0 +1,44 @@
+# ==========================================================================
+#  EasyT.I - itens PRESERVADOS COMPARTILHADOS pelo kit
+#  Coisas que existem em quase todo cliente e nunca podem ser derrubadas:
+#  o acesso remoto do atendimento, chaves de protecao e conversores USB-serial.
+#  Softwares de cada cliente ficam em AliviaPC\clientes\<cliente>.txt;
+#  softwares comuns a todos os clientes, no AliviaPC\preservar.txt.
+#  Formato: igual ao iocs (veja AliviaPC\docs\referencia.md).
+# ==========================================================================
+
+# ---- Acesso remoto do próprio atendimento (não derrubar a sessão!) ----
+assinante:AnyDesk Software GmbH*
+assinante:philandro Software GmbH*
+anydesk.exe                                   # AnyDesk portátil (Downloads/Desktop)
+%PROGRAMFILES%\AnyDesk\*
+%PROGRAMW6432%\AnyDesk\*
+%PROGRAMFILES(X86)%\AnyDesk\*
+servico:AnyDesk
+
+# ---- Chaves de proteção HASP / Sentinel (Thales / SafeNet / Aladdin) ----
+servico:hasplms
+servico:aksfridge
+servico:aksusb
+servico:akshasp
+servico:hardlock
+hasplms.exe
+%PROGRAMFILES%\Common Files\Aladdin Shared\*
+%PROGRAMFILES%\Common Files\SafeNet Sentinel\*
+%PROGRAMFILES(X86)%\Common Files\Aladdin Shared\*
+%PROGRAMFILES(X86)%\Common Files\SafeNet Sentinel\*
+assinante:SafeNet*
+assinante:Thales*
+assinante:Aladdin*
+
+# ---- Conversores USB-Serial ----
+servico:FTDIBUS                               # FTDI
+servico:FTSER2K                               # FTDI
+assinante:Future Technology Devices*          # FTDI
+servico:Ser2pl                                # Prolific
+servico:Ser2pl64                              # Prolific
+assinante:Prolific*                           # Prolific
+servico:CH341SER                              # CH340/CH341 (WCH)
+servico:CH341SER_A64                          # CH340/CH341 (WCH)
+servico:CH341SER_X64                          # CH340/CH341 (WCH)
+assinante:*Nanjing Qinheng*                   # CH340/CH341 (WCH)

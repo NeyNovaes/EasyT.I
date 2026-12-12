@@ -1,0 +1,61 @@
+# ==========================================================================
+#  EasyT.I - indicadores de comprometimento (IOCs) COMPARTILHADOS pelo kit
+#  Fonte unica para as ferramentas do kit (AliviaPC hoje; AntiSynaptics pode
+#  passar a ler este arquivo). Alinhado com o AntiSynaptics em 12/2026.
+#  No AliviaPC, item que bate com uma linha ganha o peso "Ioc" (Alto).
+# --------------------------------------------------------------------------
+#  FORMATO: uma regra por linha. "#" no inicio = comentario; " #" no meio
+#  da linha = descricao que aparece no relatorio.
+#  Curingas:  ? = um caractere | * = dentro de UMA pasta | ** = atravessa pastas
+#             "*\" no inicio = em qualquer pasta | "\*" no fim = tudo dentro da pasta
+#  Tipos:     C:\caminho\arquivo   nome.exe   comando:**texto**   tarefa:*Nome*
+#             servico:nome   valor:Nome*   ip:1.2.3.4   sha256:<64 hex>
+#  Excecoes:  regra | exceto: padrao1; padrao2
+#  Detalhes:  AliviaPC\docs\referencia.md
+# ==========================================================================
+
+# ---- Synaptics / XRed (worm de USB/planilhas) ----
+%PROGRAMDATA%\Synaptics\*                 # pasta do Synaptics (XRed)
+%WINDIR%\System32\Synaptics\*             # pasta do Synaptics (XRed)
+%WINDIR%\SysWOW64\Synaptics\*             # pasta do Synaptics (XRed)
+*\._cache_*.exe                           # cópia oculta do original infectado pelo Synaptics
+~$cache1*                                 # carga do Synaptics em pastas Temp
+synaptics.exe | exceto: %PROGRAMFILES%\*; %PROGRAMW6432%\*   # nome usado pelo XRed
+valor:Synaptics Pointing Device Driver    # valor Run criado pelo XRed
+tjprojmain.exe                            # nome usado pelo vírus
+icsys.icn.exe                             # nome usado pelo vírus
+
+# ---- Neshta (infector de .exe) ----
+%WINDIR%\svchost.com                      # Neshta: sequestra a abertura de .exe
+%WINDIR%\*.com                            # .com na pasta do Windows (Neshta)
+%WINDIR%\directx.sys                      # arquivo de controle do Neshta
+*\tmp5023.tmp                             # arquivo do Neshta em Temp
+*\3582-490\*                              # pasta do Neshta em Temp
+
+# ---- Mofksys (watchdog em Windows\Resources) ----
+%WINDIR%\Resources\explorer.exe           # explorer falso (Mofksys)
+%WINDIR%\Resources\svchost.exe            # svchost falso (Mofksys)
+%WINDIR%\Resources\**.exe                 # executável em Windows\Resources (Mofksys)
+%WINDIR%\System\*.exe                     # executável em Windows\System
+
+# ---- Nitol (robô de DDoS) ----
+hrl*.tmp                                  # carga do Nitol
+
+# ---- DLL hijack (lpk.dll ao lado de executáveis) ----
+*\lpk.dll | exceto: %WINDIR%\System32\lpk.dll; %WINDIR%\SysWOW64\lpk.dll; %WINDIR%\WinSxS\*   # lpk.dll fora do sistema
+
+# ---- Phishing que instala acesso remoto (fraude bancária) ----
+%SYSTEMDRIVE%\Users\**.hta                # .hta em pasta de usuário (anexo de phishing)
+%SYSTEMDRIVE%\Documents and Settings\**.hta   # .hta em pasta de usuário (XP)
+comando:**mshta**\Users\**                # mshta rodando arquivo de pasta de usuário
+
+# ---- InfraSync (RAT disfarçado de agente de TI, visto em 12/2026) ----
+%PROGRAMDATA%\InfraSync\*                 # pasta do agente InfraSync
+infra*sync-agent.exe                      # executável do InfraSync
+IS-Setup-*.exe                            # instalador do InfraSync
+tarefa:*InfraSync*                        # tarefa agendada do InfraSync
+comando:**-connect-daemon**               # parâmetro do InfraSync
+comando:**\InfraSync\bin\**               # pasta do InfraSync na linha de comando
+ip:142.93.132.27                          # servidor de comando do InfraSync
+sha256:8F85F57190CCE1DB7423AB4761F727F7B7F51268A60895E38B03177E9FFD8F03   # infra-sync-agent.exe (InfraSync)
+sha256:A86C72C148A8F3D30103D02C85F0CDF93AD2C62121C8F58F1BC0B9A539C9EB72   # IS-Setup-1.0.46-7015.exe (InfraSync)

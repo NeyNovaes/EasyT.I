@@ -1,0 +1,41 @@
+# ==========================================================================
+#  EasyT.I - AliviaPC - itens PRESERVADOS
+#  Nada que bata com uma linha daqui é suspenso, desativado ou movido.
+#  O item continua aparecendo no relatório, marcado como PRESERVADO e com a
+#  pontuação ignorada. Na dúvida, prefira PRESERVAR: errar para este lado é seguro.
+# --------------------------------------------------------------------------
+#  Onde colocar cada coisa:
+#    EasyT.I\Compartilhado\preservar-easyti.txt   AnyDesk, HASP/Sentinel, FTDI, Prolific, CH340
+#    este arquivo                                 softwares comuns a todos os seus clientes
+#    clientes\<cliente>.txt                       softwares de um cliente (escolha na janela ou /cliente:)
+# --------------------------------------------------------------------------
+#  FORMATO: igual ao iocs.txt (uma regra por linha, "#" = comentário).
+#    C:\Pasta\Programa\*          caminho (tudo dentro da pasta)
+#    C:\Pasta\programa.exe        caminho de um arquivo
+#    programa.exe                 nome do arquivo (em qualquer pasta)
+#    servico:nome                 nome interno do serviço (veja em services.msc > Propriedades)
+#    tarefa:\Pasta\Nome*          nome da tarefa agendada
+#    valor:Nome*                  nome do valor nas chaves Run/RunOnce
+#    assinante:Nome da Empresa*   assinante do certificado (só vale com assinatura VÁLIDA)
+#    exclusao:D:\Jogos*           exclusão do Windows Defender conhecida (não gera alerta)
+#    incluir:arquivo.txt          lê outro arquivo (caminho relativo a este)
+#  Curingas: ? um caractere | * dentro de uma pasta | ** atravessa pastas.
+#  Variáveis: %PROGRAMFILES% %PROGRAMFILES(X86)% %PROGRAMW6432% %WINDIR% %SYSTEMDRIVE% %PROGRAMDATA%
+#  Dica: prefira caminho ou assinante a só o nome; vírus podem copiar nomes.
+# ==========================================================================
+
+incluir:preservar-easyti.txt
+
+# ---- Softwares de alinhamento, laser e 3D comuns aos clientes (INCLUA OS SEUS AQUI) ----
+%PROGRAMFILES%\H3DAligner\*                  # H3D Aligner
+%PROGRAMFILES(X86)%\H3DAligner\*             # H3D Aligner
+# Exemplos de como incluir (tire o "#" e ajuste o caminho):
+# C:\NomeDoSoftware\*
+# %PROGRAMFILES%\Fabricante\Alinhamento\*
+# servico:NomeDoServicoDoEquipamento
+# tarefa:\Fabricante*
+# valor:Fabricante*
+# assinante:Nome do Fabricante*
+
+# ---- Exclusões do Defender conhecidas (não geram alerta) ----
+# exclusao:C:\NomeDoSoftware*                 # o software do equipamento pede essa exclusão

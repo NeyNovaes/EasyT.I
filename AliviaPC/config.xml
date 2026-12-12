@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AliviaPC xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SegundosAmostragem>15</SegundosAmostragem>
+  <IntervaloAmostraMs>1000</IntervaloAmostraMs>
+  <LimiteMedio>30</LimiteMedio>
+  <LimiteAlto>60</LimiteAlto>
+  <CpuAltaPercent>20</CpuAltaPercent>
+  <FracaoAmostrasCpuAlta>0.8</FracaoAmostrasCpuAlta>
+  <IgnorarLocalSeAssinaturaValida>true</IgnorarLocalSeAssinaturaValida>
+  <AlertaRamTotalMinimaMB>2048</AlertaRamTotalMinimaMB>
+  <AlertaRamLivrePercent>15</AlertaRamLivrePercent>
+  <AlertaDiscoLivrePercent>10</AlertaDiscoLivrePercent>
+  <AlertaDiscoLivreMB>2048</AlertaDiscoLivreMB>
+  <AlertaTempMB>1024</AlertaTempMB>
+  <AlertaUptimeDias>15</AlertaUptimeDias>
+  <Pesos>
+    <SemAssinatura>30</SemAssinatura>
+    <AssinaturaInvalida>40</AssinaturaInvalida>
+    <AssinaturaNaoVerificavel>10</AssinaturaNaoVerificavel>
+    <LocalSuspeito>25</LocalSuspeito>
+    <NomeDeSistemaForaDoLugar>50</NomeDeSistemaForaDoLugar>
+    <Ioc>60</Ioc>
+    <ConexaoExternaSemAssinatura>25</ConexaoExternaSemAssinatura>
+    <SemEmpresaDescricao>10</SemEmpresaDescricao>
+    <OcultoOuSistemaForaDoWindows>15</OcultoOuSistemaForaDoWindows>
+    <CpuAltaConstante>20</CpuAltaConstante>
+    <ScriptViaHospedeiro>15</ScriptViaHospedeiro>
+    <AlvoInexistente>0</AlvoInexistente>
+  </Pesos>
+  <PastasSuspeitas>
+    <Pasta>%APPDATA%</Pasta>
+    <Pasta>%LOCALAPPDATA%</Pasta>
+    <Pasta>%TEMP%</Pasta>
+    <Pasta>%WINDIR%\Temp</Pasta>
+    <Pasta>%PROGRAMDATA%</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Users\*\AppData</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Users\Public</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Documents and Settings\*\Application Data</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Documents and Settings\*\Dados de aplicativos</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Documents and Settings\*\Local Settings</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Documents and Settings\*\Configurações locais</Pasta>
+    <Pasta>%SYSTEMDRIVE%\Documents and Settings\All Users</Pasta>
+    <Pasta>%WINDIR%\Resources</Pasta>
+    <Pasta>%WINDIR%\System</Pasta>
+    <Pasta>&lt;RAIZ&gt;</Pasta>
+  </PastasSuspeitas>
+  <ProcessosSistema>
+    <Processo Nome="smss.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="csrss.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="wininit.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="winlogon.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="services.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="lsass.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="lsm.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="svchost.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="dwm.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="explorer.exe" Critico="true">
+      <Local>%WINDIR%</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="fontdrvhost.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="sihost.exe" Critico="true">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="spoolsv.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="taskhost.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="taskhostw.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="taskhostex.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="conhost.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="ctfmon.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="userinit.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="dllhost.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="rundll32.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="regsvr32.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="wscript.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="cscript.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="mshta.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="cmd.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="taskmgr.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+      <Local>%WINDIR%\SysWOW64</Local>
+    </Processo>
+    <Processo Nome="audiodg.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="wuauclt.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="searchindexer.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+    <Processo Nome="runtimebroker.exe" Critico="false">
+      <Local>%WINDIR%\System32</Local>
+    </Processo>
+  </ProcessosSistema>
+  <Hospedeiros>
+    <Nome>rundll32.exe</Nome>
+    <Nome>regsvr32.exe</Nome>
+    <Nome>mshta.exe</Nome>
+    <Nome>wscript.exe</Nome>
+    <Nome>cscript.exe</Nome>
+    <Nome>powershell.exe</Nome>
+    <Nome>cmd.exe</Nome>
+    <Nome>msiexec.exe</Nome>
+  </Hospedeiros>
+  <DnsConhecidos>
+    <Ip>8.8.8.8</Ip>
+    <Ip>8.8.4.4</Ip>
+    <Ip>1.1.1.1</Ip>
+    <Ip>1.0.0.1</Ip>
+    <Ip>208.67.222.222</Ip>
+    <Ip>208.67.220.220</Ip>
+    <Ip>9.9.9.9</Ip>
+    <Ip>149.112.112.112</Ip>
+    <Ip>4.2.2.2</Ip>
+    <Ip>4.2.2.1</Ip>
+    <Ip>200.221.11.100</Ip>
+    <Ip>200.221.11.101</Ip>
+  </DnsConhecidos>
+</AliviaPC>
