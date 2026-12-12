@@ -87,7 +87,10 @@ namespace EasyTI.AliviaPC.Diagnostico
             InfoSistema s = r.Sistema;
 
             foreach (InfoDisco d in r.Discos)
+            {
                 if (d.SmartRuim) a.Add(new Alerta(Gravidade.Critico, "SMART prevê FALHA no disco " + d.Modelo + ": faça backup antes de qualquer coisa."));
+                else if (d.SaudeRuim) a.Add(new Alerta(Gravidade.Critico, "O Windows indica saúde " + d.Saude + " no disco " + d.Modelo + ": faça backup antes de qualquer coisa."));
+            }
 
             long mb = s.RamTotal / (1024 * 1024);
             if (s.RamTotal > 0 && mb < cfg.AlertaRamTotalMinimaMB)

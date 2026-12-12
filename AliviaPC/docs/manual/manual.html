@@ -200,7 +200,7 @@ servico:AlinhaProCom               # serviço que conversa com o equipamento</pr
 <h3>O que cada alerta pede de você</h3>
 <table>
   <tr><th style="width:42%">Alerta</th><th>O que fazer</th></tr>
-  <tr><td>SMART prevê FALHA no disco</td><td><b>Pare tudo e faça backup.</b> Não rode varreduras pesadas num disco morrendo.</td></tr>
+  <tr><td>SMART prevê FALHA no disco / Windows indica saúde AVISO ou RUIM</td><td><b>Pare tudo e faça backup.</b> Não rode varreduras pesadas num disco morrendo.</td></tr>
   <tr><td>Indicador de vírus no disco / conexão com servidor de vírus</td><td>Alivie a máquina e, em seguida, rode o <b>AntiSynaptics</b>.</td></tr>
   <tr><td>Associação de .exe alterada, IFEO, AppInit, Winlogon alterado</td><td>Sequestro do sistema (típico do Neshta). O AliviaPC não corrige: use o AntiSynaptics.</td></tr>
   <tr><td>Mais de um antivírus ativo</td><td>Deixe só um. Dois antivírus juntos deixam a máquina muito lenta.</td></tr>
@@ -438,7 +438,7 @@ AliviaPC.exe /?                                        todas as opções</pre>
   <tr><td>O software do cliente aparece como suspeito</td><td>Inclua na lista do cliente (passo 1) e diagnostique de novo.</td></tr>
   <tr><td>A caixa de um item não deixa marcar</td><td>O item está preservado ou é do Windows. Passe o mouse sobre a caixa para ver o motivo.</td></tr>
   <tr><td>"Não verificável" em programas conhecidos</td><td>Normal no Windows 7 sem atualizações e no XP (assinaturas SHA-2). Pesa pouco.</td></tr>
-  <tr><td>SMART "Não suportado" ou "Não disponível"</td><td>O controlador não informa (RAID, USB, VM, alguns NVMe). Não é defeito.</td></tr>
+  <tr><td>SMART "não informado pelo driver NVMe" ou "Não disponível"</td><td>O driver não publica o SMART (NVMe, RAID, USB, VM). Não é defeito. No Windows 8 ou superior, confira a "saúde (Windows)" ao lado, que cobre o NVMe.</td></tr>
   <tr><td>O antivírus bloqueia o AliviaPC.exe</td><td>Confira o hash com <code>certutil -hashfile AliviaPC.exe SHA256</code> contra o <code>AliviaPC.exe.sha256.txt</code>. Se bater, libere o executável.</td></tr>
   <tr><td>Um processo suspenso voltou a rodar</td><td>A máquina reiniciou (a suspensão não persiste). Desative também o item de inicialização.</td></tr>
   <tr><td>"desfazer.xml ilegível"</td><td>O AliviaPC se recusa a aplicar ações. Os backups continuam no registro: veja <code>docs\guias.md</code>, "Recuperar quando o desfazer.xml se perdeu".</td></tr>

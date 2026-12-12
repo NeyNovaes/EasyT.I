@@ -62,7 +62,7 @@ namespace EasyTI.AliviaPC.Relatorio
             foreach (InfoUnidade u in s.Unidades)
                 pares.Add(P("Unidade " + u.Letra.TrimEnd(':'), Util.Bytes(u.Livre) + " livre de " + Util.Bytes(u.Total) + " (" + u.PercentualLivre.ToString("0") + "% livre, " + u.Formato + ")"));
             foreach (InfoDisco d in r.Discos)
-                pares.Add(P("Disco " + d.Modelo, d.Tipo + (d.Tamanho > 0 ? ", " + Util.Bytes(d.Tamanho) : "") + " | SMART: " + d.Smart));
+                pares.Add(P("Disco " + d.Modelo, d.Tipo + (d.Interface.Length > 0 ? " " + d.Interface : "") + (d.Tamanho > 0 ? ", " + Util.Bytes(d.Tamanho) : "") + " | " + d.TextoSaude));
             pares.Add(P("Temp do usuário", (s.TamanhoTempUsuario < 0 ? "?" : Util.Bytes(s.TamanhoTempUsuario)) + " - " + s.PastaTempUsuario));
             pares.Add(P("Temp do Windows", s.TamanhoTempWindows < 0 ? "?" : Util.Bytes(s.TamanhoTempWindows) + (s.TempParcial ? " (contagem parcial)" : "")));
             if (r.Antivirus.Count == 0) pares.Add(P("Antivírus", "nenhum registrado na Central de Segurança"));

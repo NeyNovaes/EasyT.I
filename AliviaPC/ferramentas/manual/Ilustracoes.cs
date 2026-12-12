@@ -194,7 +194,7 @@ static class Ilustracoes
         s.TamanhoTempUsuario = 2900L * 1048576; s.TamanhoTempWindows = 410L * 1048576;
         InfoUnidade c = new InfoUnidade(); c.Letra = "C:"; c.Formato = "NTFS"; c.Total = 465L * 1073741824; c.Livre = 14L * 1073741824;
         s.Unidades.Add(c);
-        InfoDisco d = new InfoDisco(); d.Modelo = "ST500DM002-1BD142 ATA Device"; d.Tipo = "HD"; d.Tamanho = c.Total; d.Smart = "OK";
+        InfoDisco d = new InfoDisco(); d.Modelo = "ST500DM002-1BD142 ATA Device"; d.Tipo = "HD"; d.Interface = "SATA"; d.Tamanho = c.Total; d.Smart = "OK"; d.Saude = "";
         r.Discos.Add(d);
         InfoAntivirus av1 = new InfoAntivirus(); av1.Nome = "Avast Free Antivirus"; av1.Ativo = true; av1.Estado = "ativo (0x041000)";
         InfoAntivirus av2 = new InfoAntivirus(); av2.Nome = "Microsoft Security Essentials"; av2.Ativo = true; av2.Estado = "ativo (0x061100)";

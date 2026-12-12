@@ -372,7 +372,7 @@ namespace EasyTI.AliviaPC.UI
             sb.AppendLine("Durante a amostragem: " + r.Antes.Texto);
             foreach (InfoUnidade u in s.Unidades)
                 sb.AppendLine("Unidade " + u.Letra + "  " + Util.Bytes(u.Livre) + " livre de " + Util.Bytes(u.Total) + " (" + u.PercentualLivre.ToString("0") + "%)");
-            foreach (InfoDisco d in r.Discos) sb.AppendLine("Disco " + d.Modelo + "  |  " + d.Tipo + "  |  SMART: " + d.Smart);
+            foreach (InfoDisco d in r.Discos) sb.AppendLine("Disco " + d.Modelo + "  |  " + d.Tipo + (d.Interface.Length > 0 ? " " + d.Interface : "") + "  |  " + d.TextoSaude);
             sb.AppendLine("Temp: usuário " + Util.Bytes(s.TamanhoTempUsuario) + ", Windows " + Util.Bytes(s.TamanhoTempWindows) + (s.TempParcial ? " (contagem parcial)" : ""));
             if (r.Antivirus.Count == 0) sb.AppendLine("Antivírus: nenhum registrado na Central de Segurança");
             foreach (InfoAntivirus av in r.Antivirus) sb.AppendLine("Antivírus: " + av.Nome + " (" + av.Estado + ")");

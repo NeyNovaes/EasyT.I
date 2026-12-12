@@ -132,7 +132,7 @@ Os passos detalhados estão em [docs/guias.md](docs/guias.md).
 - **Windows XP:** tarefas agendadas `.job` são só listadas (o `schtasks` do XP não tem `/disable`). A Central de Segurança do XP informa menos detalhes do antivírus.
 - **Assinatura digital no Windows 7 sem atualizações e no XP:** assinaturas SHA-2 aparecem como **"Não verificável"**, nunca como "Inválida", e por isso pesam pouco. A verificação é sempre offline: um certificado cuja raiz não está no Windows também aparece como "Não verificável".
 - **Apps da Microsoft Store** (`WindowsApps`) aparecem como "Não verificável (pacote da Store)": a assinatura fica no pacote, não no `.exe`.
-- **SMART** depende do controlador. Em RAID, USB, NVMe por alguns drivers e máquinas virtuais aparece "Não suportado" ou "Não disponível".
+- **SMART** (classe `MSStorageDriver_FailurePredictStatus`) só existe para discos ATA/SATA cujo driver a publica. Em **NVMe** com o driver da Microsoft aparece "não informado pelo driver NVMe"; em RAID, USB e máquinas virtuais, "Não disponível". No Windows 8 ou superior, a **saúde do Windows** (`MSFT_PhysicalDisk.HealthStatus`) é mostrada ao lado e cobre também o NVMe; "AVISO" ou "RUIM" geram alerta crítico. No Windows 7 e no XP só há o SMART.
 - **HD ou SSD** só é detectado com certeza no Windows 8 ou superior. No 7 e no XP, só pelo nome do modelo.
 - **Indicador por hash** só vale para arquivos de até 100 MB. O hash só é calculado quando o `iocs.txt` tem alguma regra `sha256:`.
 - **Componentes do Windows** com assinatura válida (e processos sem caminho legível) ficam protegidos: não dá para suspender nem desativar. É proposital.

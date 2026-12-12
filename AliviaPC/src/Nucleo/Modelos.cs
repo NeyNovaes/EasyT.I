@@ -143,6 +143,19 @@ namespace EasyTI.AliviaPC.Nucleo
         public string Modelo = "", Tipo = "Desconhecido", Interface = "", Smart = "Não disponível";
         public long Tamanho;
         public bool SmartRuim;
+        /// <summary>Número do disco (Win32_DiskDrive.Index = MSFT_PhysicalDisk.DeviceId).</summary>
+        public int Indice = -1;
+        /// <summary>PNPDeviceID: a InstanceName do SMART é esse texto + "_0".</summary>
+        public string Pnp = "";
+        /// <summary>Saúde informada pelo Windows 8+ (cobre NVMe): Saudável, Aviso, Ruim ou vazio.</summary>
+        public string Saude = "";
+        public bool SaudeRuim;
+
+        /// <summary>SMART e, quando houver, a saúde do Windows (para tela e relatório).</summary>
+        public string TextoSaude
+        {
+            get { return "SMART: " + Smart + (Saude.Length > 0 ? " | saúde (Windows): " + Saude : ""); }
+        }
     }
 
     public class InfoUnidade

@@ -87,54 +87,73 @@ namespace EasyTI.AliviaPC.Diagnostico
         public static List<InfoDisco> Discos()
         {
             List<InfoDisco> l = new List<InfoDisco>();
-            foreach (ManagementBaseObject o in Wmi.Tentar("root\\cimv2", "SELECT Model, Size, InterfaceType, MediaType FROM Win32_DiskDrive", 20))
+            foreach (ManagementBaseObject o in Wmi.Tentar("root\\cimv2", "SELECT Index, Model, Size, InterfaceType, MediaType, PNPDeviceID FROM Win32_DiskDrive", 20))
             {
                 InfoDisco d = new InfoDisco();
+                d.Indice = (int)Wmi.Numero(o, "Index");
                 d.Modelo = Wmi.Texto(o, "Model");
                 d.Tamanho = Wmi.Numero(o, "Size");
                 d.Interface = Wmi.Texto(o, "InterfaceType");
-                if (d.Modelo.IndexOf("SSD", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    d.Modelo.IndexOf("NVMe", StringComparison.OrdinalIgnoreCase) >= 0) d.Tipo = "SSD";
+                d.Pnp = Wmi.Texto(o, "PNPDeviceID");
+                if (d.Pnp.IndexOf("NVME", StringComparison.OrdinalIgnoreCase) >= 0) d.Interface = "NVMe";
+                if (d.Modelo.IndexOf("SSD", StringComparison.OrdinalIgnoreCase) >= 0 || d.Interface == "NVMe") d.Tipo = "SSD";
                 if (Wmi.Texto(o, "MediaType").IndexOf("Removable", StringComparison.OrdinalIgnoreCase) >= 0) d.Tipo = "Removível";
                 l.Add(d);
             }
-            // Win8+: a API de armazenamento informa HD/SSD
-            foreach (ManagementBaseObject o in Wmi.Tentar("root\\Microsoft\\Windows\\Storage", "SELECT FriendlyName, MediaType FROM MSFT_PhysicalDisk", 20))
+
+            // Win8+: a API de armazenamento informa HD/SSD, o barramento e a saúde (inclusive NVMe).
+            // A ligação é pelo número do disco (DeviceId = Index), nunca pelo nome.
+            foreach (ManagementBaseObject o in Wmi.Tentar("root\\Microsoft\\Windows\\Storage", "SELECT DeviceId, MediaType, BusType, HealthStatus FROM MSFT_PhysicalDisk", 20))
             {
-                string nome = Wmi.Texto(o, "FriendlyName");
+                int id;
+                if (!int.TryParse(Wmi.Texto(o, "DeviceId"), out id)) continue;
+                InfoDisco d = PorIndice(l, id);
+                if (d == null) continue;
                 long mt = Wmi.Numero(o, "MediaType");
-                string tipo = mt == 3 ? "HD" : mt == 4 ? "SSD" : mt == 5 ? "SCM" : null;
-                if (tipo == null) continue;
-                foreach (InfoDisco d in l)
-                    if (nome.Length > 0 && (d.Modelo.IndexOf(nome, StringComparison.OrdinalIgnoreCase) >= 0 || nome.IndexOf(d.Modelo, StringComparison.OrdinalIgnoreCase) >= 0))
-                        d.Tipo = tipo;
+                if (mt == 3) d.Tipo = "HD"; else if (mt == 4) d.Tipo = "SSD"; else if (mt == 5) d.Tipo = "SCM";
+                long bus = Wmi.Numero(o, "BusType");
+                if (bus == 17) d.Interface = "NVMe"; else if (bus == 11) d.Interface = "SATA"; else if (bus == 7) d.Interface = "USB"; else if (bus == 8) d.Interface = "RAID";
+                long hs = -1;
+                try { if (o["HealthStatus"] != null) hs = Convert.ToInt64(o["HealthStatus"]); } catch { }
+                if (hs == 0) d.Saude = "Saudável";
+                else if (hs == 1) { d.Saude = "AVISO"; d.SaudeRuim = true; }
+                else if (hs == 2) { d.Saude = "RUIM"; d.SaudeRuim = true; }
+                else if (hs >= 0) d.Saude = "Desconhecida";
             }
-            // SMART: nem todo controlador/driver informa (RAID, USB, máquinas virtuais)
+
+            // SMART dos discos ATA/SATA. A InstanceName é o PNPDeviceID + "_0": a ligação é exata.
+            // O driver NVMe da Microsoft não publica essa classe (para NVMe vale a saúde do Windows).
             try
             {
-                List<ManagementBaseObject> sm = Wmi.Consultar("root\\wmi", "SELECT InstanceName, PredictFailure FROM MSStorageDriver_FailurePredictStatus", 20);
-                int i = 0;
-                foreach (ManagementBaseObject o in sm)
+                foreach (ManagementBaseObject o in Wmi.Consultar("root\\wmi", "SELECT InstanceName, PredictFailure FROM MSStorageDriver_FailurePredictStatus", 20))
                 {
                     bool ruim = false;
                     try { ruim = Convert.ToBoolean(o["PredictFailure"]); } catch { }
                     string inst = Wmi.Texto(o, "InstanceName");
                     InfoDisco alvo = null;
                     foreach (InfoDisco d in l)
+                        if (d.Pnp.Length > 0 && (Util.Iguais(inst, d.Pnp) || inst.StartsWith(d.Pnp + "_", StringComparison.OrdinalIgnoreCase))) { alvo = d; break; }
+                    if (alvo == null)
                     {
-                        string m = d.Modelo.Replace(" ", "_");
-                        if (m.Length > 0 && inst.IndexOf(m, StringComparison.OrdinalIgnoreCase) >= 0) { alvo = d; break; }
+                        Log.Detalhe("SMART sem disco correspondente: " + inst + (ruim ? " (FALHA PREVISTA)" : " (ok)"));
+                        if (!ruim) continue;
+                        // Uma falha nunca pode sumir do relatório por falta de associação
+                        alvo = new InfoDisco(); alvo.Modelo = inst; l.Add(alvo);
                     }
-                    if (alvo == null && i < l.Count) alvo = l[i];
-                    if (alvo == null) { alvo = new InfoDisco(); alvo.Modelo = inst; l.Add(alvo); }
                     alvo.Smart = ruim ? "FALHA PREVISTA" : "OK";
                     alvo.SmartRuim = ruim;
-                    i++;
                 }
-                if (sm.Count == 0) foreach (InfoDisco d in l) d.Smart = "Não suportado";
             }
-            catch (WmiException) { foreach (InfoDisco d in l) d.Smart = "Não suportado"; }
+            catch (WmiException) { Log.Detalhe("SMART (root\\wmi) indisponível nesta máquina."); }
+            foreach (InfoDisco d in l)
+                if (d.Smart == "Não disponível" && d.Interface == "NVMe") d.Smart = "não informado pelo driver NVMe";
             return l;
+        }
+
+        static InfoDisco PorIndice(List<InfoDisco> l, int indice)
+        {
+            foreach (InfoDisco d in l) if (d.Indice == indice) return d;
+            return null;
         }
 
         public static List<InfoAntivirus> Antivirus(bool xp)

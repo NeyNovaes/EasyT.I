@@ -123,7 +123,7 @@ namespace EasyTI.AliviaPC
             Console.WriteLine("CPU: " + s.Cpu + " (" + s.Nucleos + " núcleos) | RAM: " + Util.Bytes(s.RamLivre) + " livre de " + Util.Bytes(s.RamTotal));
             Console.WriteLine("Ligada há " + Util.Duracao(s.Uptime) + " | " + r.Antes.Texto);
             foreach (InfoUnidade u in s.Unidades) Console.WriteLine("Unidade " + u.Letra + " " + Util.Bytes(u.Livre) + " livre de " + Util.Bytes(u.Total));
-            foreach (InfoDisco d in r.Discos) Console.WriteLine("Disco " + d.Modelo + " | " + d.Tipo + " | SMART: " + d.Smart);
+            foreach (InfoDisco d in r.Discos) Console.WriteLine("Disco " + d.Modelo + " | " + d.Tipo + (d.Interface.Length > 0 ? " " + d.Interface : "") + " | " + d.TextoSaude);
             foreach (InfoAntivirus av in r.Antivirus) Console.WriteLine("Antivírus: " + av.Nome + " (" + av.Estado + ")");
             Console.WriteLine();
             Console.WriteLine("---- Alertas ----");

@@ -85,6 +85,8 @@ As opções podem ser combinadas: `/desfazer /diagnostico` desfaz e depois diagn
 | `AlertaTempMB` | 1024 | Pastas temporárias somam mais que isso |
 | `AlertaUptimeDias` | 15 | Máquina ligada há mais dias que isso |
 
+Alertas fixos de disco (sem configuração): SMART com falha prevista (`MSStorageDriver_FailurePredictStatus.PredictFailure`, discos ATA/SATA) e, no Windows 8+, saúde `AVISO` ou `RUIM` em `MSFT_PhysicalDisk.HealthStatus` (cobre NVMe). O SMART é ligado ao disco pelo `PNPDeviceID`, e a saúde pelo número do disco (`DeviceId` = `Win32_DiskDrive.Index`).
+
 ### Pesos (`<Pesos>`)
 
 | Peso | Padrão | Critério |
