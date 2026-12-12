@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | **Estado** | Pendente (registrado em 11/12/2026) |
+| **Issue** | [NeyNovaes/Antivirus-AntiSynaptics#8](https://github.com/NeyNovaes/Antivirus-AntiSynaptics/issues/8) |
 | **Repositório** | github.com/NeyNovaes/Antivirus-AntiSynaptics (analisado no commit `af6c712`) |
 | **Objetivo** | O `Compartilhado\iocs-easyti.txt` vira a **fonte única** de indicadores do kit: uma ameaça nova é cadastrada uma vez e vale para o AliviaPC e para o AntiSynaptics. |
 | **Já feito no kit** | Lista criada e alinhada com o AntiSynaptics; o AliviaPC 1.1.0 já lê a lista (`incluir:`). |
