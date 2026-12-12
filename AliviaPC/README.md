@@ -144,6 +144,7 @@ Os passos detalhados estão em [docs/guias.md](docs/guias.md).
 | Documento | Para quê |
 |---|---|
 | [docs/manual/Manual-AliviaPC.pdf](docs/manual/Manual-AliviaPC.pdf) ([HTML](docs/manual/manual.html)) | **Manual ilustrado** do atendimento, com as telas anotadas. Vai junto no `bin\` |
+| [CHANGELOG.md](CHANGELOG.md) | O que mudou em cada versão |
 | [docs/tutorial-primeiro-atendimento.md](docs/tutorial-primeiro-atendimento.md) | Primeiro uso, passo a passo |
 | [docs/guias.md](docs/guias.md) | Receitas: preservar um software, incluir um indicador, desfazer, testar, XP |
 | [docs/referencia.md](docs/referencia.md) | Linha de comando, config.xml, pesos, formatos, arquivos e chaves de registro |
